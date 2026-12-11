@@ -2,28 +2,7 @@
 
 ## Introduction
 
-Study Buddy is a Next.js web application designed to help future Pharmacy Technicians prepare for the PTCB (Pharmacy Technician Certification Board) exam. This specification covers the five core study mechanics that map to the five PTCB question archetypes. The application uses mock data (no backend), requires no authentication, and targets desktop browsers.
-
-## Glossary
-
-| Term | Definition |
-|------|-----------|
-| **Study Buddy** | The application being built |
-| **PTCB** | Pharmacy Technician Certification Board, the body that administers the certification exam |
-| **Study Mechanic** | A mode-specific UI and interaction pattern designed to help users practice a particular question archetype |
-| **Flashcard** | A two-sided card UI that reveals hidden information on user action |
-| **Sig** | Latin abbreviation instructions on a prescription (e.g., "1 tab PO QID") |
-| **Sig Decoder** | The study mechanic for practicing prescription/order-entry interpretation |
-| **Parameterized Problem** | A math problem whose numeric values are randomized on each generation |
-| **Dimensional Analysis** | A step-by-step unit-conversion technique used to solve pharmacy math problems |
-| **Controlled Substance Schedule** | DEA classification (C-I through C-V) indicating a drug's abuse potential and legal restrictions |
-| **Case Vignette** | A short clinical scenario presented to the user as the stem of a role-boundary or safety question |
-| **Distractor** | An incorrect answer choice in a multiple-choice question |
-| **Mock Data** | Hardcoded or locally generated data used in place of a live API |
-| **Session** | A single browser visit; no persistence across sessions is required at this stage |
-| **Dashboard** | The application home screen listing all available study mechanics |
-
----
+Study Buddy helps future Pharmacy Technicians prepare for the PTCB exam. It provides five study mechanics mapped to the five PTCB question archetypes, runs on mock data with no backend, requires no authentication, and targets desktop browsers.
 
 ## Requirements
 
@@ -53,7 +32,7 @@ Study Buddy is a Next.js web application designed to help future Pharmacy Techni
 
 2.2 THE Study Buddy application SHALL load a deck of flashcard mock data, where each card contains Brand Name, Generic Name, Drug Class, and Indication fields.
 
-2.3 WHEN a user starts a flashcard session, THE Study Buddy application SHALL present one card at a time with a configurable hidden field (selected before the session begins).
+2.3 WHEN a user starts a flashcard session, THE Study Buddy application SHALL present one card at a time with a configurable hidden field (selected before the session begins); the hidden field selection SHALL be locked for the duration of the session and can only be changed by restarting.
 
 2.4 WHEN a user clicks the card or a "Reveal" button, THE Study Buddy application SHALL flip the card and display the hidden field.
 
@@ -77,7 +56,7 @@ Study Buddy is a Next.js web application designed to help future Pharmacy Techni
 
 3.3 THE Study Buddy application SHALL display the problem statement, unit labels, and an answer input field.
 
-3.4 WHEN a user submits an answer, THE Study Buddy application SHALL evaluate the submission against the calculated correct answer and indicate whether it is correct or incorrect.
+3.4 WHEN a user submits an answer, THE Study Buddy application SHALL evaluate the submission against the calculated correct answer within the problem's declared tolerance value and indicate whether it is correct or incorrect.
 
 3.5 WHEN the user requests to see the solution, THE Study Buddy application SHALL reveal a step-by-step dimensional analysis breakdown showing each conversion step and the final answer.
 
@@ -97,9 +76,9 @@ Study Buddy is a Next.js web application designed to help future Pharmacy Techni
 
 4.3 WHEN a user is presented with a Sig, THE Study Buddy application SHALL prompt the user to type a plain-English translation of the Sig.
 
-4.4 WHEN a user submits a translation, THE Study Buddy application SHALL reveal the correct plain-English translation and highlight any differences.
+4.4 WHEN a user submits a translation, THE Study Buddy application SHALL reveal the correct plain-English translation side-by-side with the user's input, and prompt the user to self-grade their response as correct or incorrect before advancing.
 
-4.5 WHERE a mock order contains an intentional error, THE Study Buddy application SHALL present a "spot the error" variant in which the user identifies the erroneous field before the answer is revealed.
+4.5 WHERE a mock order contains an intentional error, THE Study Buddy application SHALL present a "spot the error" variant in which the user clicks the erroneous field on the prescription label before the answer is revealed.
 
 4.6 WHEN an answer is revealed, THE Study Buddy application SHALL display a brief explanation of each abbreviation used in the Sig.
 
@@ -117,7 +96,7 @@ Study Buddy is a Next.js web application designed to help future Pharmacy Techni
 
 5.3 WHEN a user is shown a rule-pair drill, THE Study Buddy application SHALL hide one or more values and prompt the user to fill in the blanks before revealing the correct answers.
 
-5.4 WHEN a user submits an answer for a blank, THE Study Buddy application SHALL indicate correct or incorrect and reveal the correct value.
+5.4 WHEN a user submits an answer for a blank, THE Study Buddy application SHALL normalize both the user input and the correct answer (lowercase, trimmed whitespace) before comparison, then indicate correct or incorrect and reveal the correct value.
 
 5.5 WHEN all blanks in a drill have been answered, THE Study Buddy application SHALL offer a "Next Drill" option to advance to the next rule pair.
 
@@ -141,7 +120,7 @@ Study Buddy is a Next.js web application designed to help future Pharmacy Techni
 
 6.5 WHEN a user advances after answering, THE Study Buddy application SHALL display the next vignette.
 
-6.6 WHEN all vignettes in the set have been completed, THE Study Buddy application SHALL display a summary showing the number of correct answers and percentage score.
+6.6 WHEN all vignettes in the set have been completed, THE Study Buddy application SHALL display a session summary showing the number of correct answers and percentage score for the current session only.
 
 ---
 
@@ -158,3 +137,24 @@ Study Buddy is a Next.js web application designed to help future Pharmacy Techni
 7.3 THE Study Buddy application SHALL include a minimum of 10 mock entries per study mechanic to allow meaningful practice sessions.
 
 7.4 IF the mock data module is updated, THEN THE Study Buddy application SHALL continue to function correctly without changes to any page or component.
+
+---
+
+## Glossary
+
+| Term | Definition |
+|------|-----------|
+| **Study Buddy** | The application being built |
+| **PTCB** | Pharmacy Technician Certification Board, the body that administers the certification exam |
+| **Study Mechanic** | A mode-specific UI and interaction pattern designed to help users practice a particular question archetype |
+| **Flashcard** | A two-sided card UI that reveals hidden information on user action |
+| **Sig** | Latin abbreviation instructions on a prescription (e.g., "1 tab PO QID") |
+| **Sig Decoder** | The study mechanic for practicing prescription/order-entry interpretation |
+| **Parameterized Problem** | A math problem whose numeric values are randomized on each generation |
+| **Dimensional Analysis** | A step-by-step unit-conversion technique used to solve pharmacy math problems |
+| **Controlled Substance Schedule** | DEA classification (C-I through C-V) indicating a drug's abuse potential and legal restrictions |
+| **Case Vignette** | A short clinical scenario presented to the user as the stem of a role-boundary or safety question |
+| **Distractor** | An incorrect answer choice in a multiple-choice question |
+| **Mock Data** | Hardcoded or locally generated data used in place of a live API |
+| **Session** | A single browser visit; no persistence across sessions is required at this stage |
+| **Dashboard** | The application home screen listing all available study mechanics |
