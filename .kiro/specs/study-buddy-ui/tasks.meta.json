@@ -62,6 +62,11 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953970847
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954322181
       }
     ],
     "2.2 Update `src/app/layout.tsx` to import and render `NavBar` and apply a desktop-first body wrapper": [
@@ -69,6 +74,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853048
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954273037
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954323917
       }
     ],
     "2.3 Create `src/data/types.ts` with all TypeScript interfaces: `Flashcard`, `FlashcardField`, `MathStep`, `MathProblemTemplate`, `SigEntry`, `LawRulePair`, `LawRuleCell`, `AnswerChoice`, `CaseVignette`": [
@@ -76,6 +91,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853074
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954274839
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954325786
       }
     ],
     "2.4 Checkpoint: confirm TypeScript compilation passes (`tsc --noEmit`) and NavBar renders on every route": [
@@ -83,6 +108,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853099
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954276395
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954327608
       }
     ],
     "3.1 Create `src/data/pharmacology.ts` — 10+ `Flashcard` entries covering brand/generic/class/indication": [
@@ -90,6 +125,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853161
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954329573
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954779141
       }
     ],
     "3.2 Create `src/data/math.ts` — 10+ `MathProblemTemplate` objects with parameterized `generateProblem()` functions": [
@@ -97,6 +142,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853191
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954331154
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954781259
       }
     ],
     "3.3 Create `src/data/sig.ts` — 10+ `SigEntry` objects; at least 3 must be `variant: 'spot-error'`": [
@@ -104,6 +159,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853222
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954332717
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954783125
       }
     ],
     "3.4 Create `src/data/federal-law.ts` — 10+ `LawRulePair` entries covering controlled substance schedules, DEA form requirements, and refill limits": [
@@ -111,6 +176,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853271
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954334476
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954785004
       }
     ],
     "3.5 Create `src/data/case-vignettes.ts` — 10+ `CaseVignette` entries; each must have exactly 4 `AnswerChoice` objects with one `isCorrect: true`": [
@@ -118,6 +193,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853291
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954336163
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954786881
       }
     ],
     "3.6 Checkpoint: `tsc --noEmit` passes; each data file exports its array with the correct inferred type": [
@@ -125,6 +210,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853314
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954337705
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954788459
       }
     ],
     "4.1 Create `src/components/MechanicCard.tsx` — accepts `title`, `description`, `icon`, `href`; renders as a Next.js `<Link>` card with hover state": [
@@ -132,6 +227,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853336
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954790429
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954836570
       }
     ],
     "4.2 Implement `src/app/page.tsx` — renders five `MechanicCard` instances in a grid pointing to the five study routes": [
@@ -139,6 +244,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853361
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954791985
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954838299
       }
     ],
     "4.3 Checkpoint: visiting `/` shows all five cards; clicking each navigates to the correct route": [
@@ -146,6 +261,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853414
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954793563
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954839985
       }
     ],
     "5.1 Create `src/components/FlipCard.tsx` — CSS flip animation using `perspective` and `rotateY`; accepts `front` and `back` slots": [
@@ -153,6 +278,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853436
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954842214
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797001974493
       }
     ],
     "5.2 Create `src/components/ProgressBar.tsx` — displays `current / total` as a progress bar and label": [
@@ -160,6 +295,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853455
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954843857
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797001976432
       }
     ],
     "5.3 Implement `src/app/study/pharmacology/page.tsx` with setup screen (pick hidden field), session screen (FlipCard + ProgressBar + navigation buttons), and complete screen (restart option)": [
@@ -167,6 +312,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853472
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954846544
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797001978583
       }
     ],
     "5.4 Checkpoint: full user flow — pick a field, flip cards, reach complete screen, restart": [
@@ -174,6 +329,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853491
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954848160
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797001980633
       }
     ],
     "6.1 Create `src/components/StepSolution.tsx` — renders a `MathStep[]` as a numbered dimensional analysis breakdown": [
@@ -181,6 +346,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853513
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954850126
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797001982766
       }
     ],
     "6.2 Implement `src/app/study/math/page.tsx` with generate button, problem display, numeric input, submit logic (correct/incorrect within tolerance), \"Show Solution\" reveal, and inline validation error for non-numeric input": [
@@ -188,6 +363,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853531
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954852296
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797001984949
       }
     ],
     "6.3 Checkpoint: generate 3 problems, submit correct and incorrect answers, verify solution reveal": [
@@ -195,6 +380,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853553
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954854086
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797001986844
       }
     ],
     "7.1 Create `src/components/SigLabel.tsx` — renders a styled mock prescription label; highlights the erroneous field when `variant === 'spot-error'`": [
@@ -202,6 +397,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853574
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954856035
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797001989521
       }
     ],
     "7.2 Implement `src/app/study/sig/page.tsx` with decode variant (user types translation → submit → reveal correct answer side-by-side → self-grade with \"Got it\" / \"Missed it\" buttons) and spot-error variant (user clicks a field on the label to identify the error → reveal explanation)": [
@@ -209,6 +414,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853606
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954858578
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797002293903
       }
     ],
     "7.3 Checkpoint: walk through one decode entry and one spot-error entry end-to-end": [
@@ -216,6 +431,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853636
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954860359
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797002295906
       }
     ],
     "8.1 Create `src/components/RulePairGrid.tsx` — two-column table; blank cells render as inputs; before comparison normalize inputs with `.toLowerCase().trim()`; correct/incorrect feedback appears inline after submission": [
@@ -223,6 +448,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853655
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954862698
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797002299572
       }
     ],
     "8.2 Implement `src/app/study/federal-law/page.tsx` displaying one `LawRulePair` at a time; \"Next Drill\" enabled only when all blanks are answered": [
@@ -230,6 +465,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853681
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796955165530
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797002302700
       }
     ],
     "8.3 Checkpoint: answer all blanks in two drills, verify \"Next Drill\" button appears and advances correctly": [
@@ -237,6 +482,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853705
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796955167434
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797002306392
       }
     ],
     "9.1 Create `src/components/VignetteCard.tsx` — scenario stem + four answer buttons; after selection all buttons flip to green/red with per-choice explanations": [
@@ -244,6 +499,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853729
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796955169688
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797002308907
       }
     ],
     "9.2 Implement `src/app/study/case-vignette/page.tsx` with one `VignetteCard` at a time, \"Next\" button after answering, and summary screen (correct count + percentage) after all vignettes": [
@@ -251,6 +516,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853749
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796955172405
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797002311124
       }
     ],
     "9.3 Checkpoint: answer 3 vignettes, verify correct/incorrect highlighting, reach summary screen": [
@@ -258,6 +533,16 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853804
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796955174152
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797002314345
       }
     ],
     "10.1 Add empty-state fallback rendering to each page (displayed when the data array is empty)": [
@@ -265,6 +550,11 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853827
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797002316544
       }
     ],
     "10.2 Review all pages at 1280 px and 1440 px viewport widths; fix any layout overflow": [
@@ -272,6 +562,11 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853848
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797002318352
       }
     ],
     "10.3 Run `tsc --noEmit` and resolve any remaining type errors": [
@@ -279,6 +574,11 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953853871
+      },
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797002320435
       }
     ],
     "10.4 Write a Vitest + React Testing Library integration test for the Pharmacology Flashcard full user flow": [
@@ -300,6 +600,62 @@
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
         "timestamp": 1796953969025
+      }
+    ],
+    "2. Implement the shared layout shell and TypeScript data interfaces": [
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954327636
+      }
+    ],
+    "3. Populate all five mock data modules (minimum 10 entries each)": [
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954788502
+      }
+    ],
+    "4. Build the Dashboard home page": [
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1796954840019
+      }
+    ],
+    "5. Build the Pharmacology Flashcard mechanic": [
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797001980732
+      }
+    ],
+    "6. Build the Math Problem Generator mechanic": [
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797001986887
+      }
+    ],
+    "7. Build the Sig Decoder mechanic": [
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797002295941
+      }
+    ],
+    "8. Build the Federal Law Comparison Drills mechanic": [
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797002306473
+      }
+    ],
+    "9. Build the Case Vignette mechanic": [
+      {
+        "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
+        "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",
+        "timestamp": 1797002314372
       }
     ]
   }
