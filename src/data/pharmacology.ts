@@ -1,0 +1,88 @@
+import { Flashcard } from './types';
+
+export const pharmacologyData: Flashcard[] = [
+  {
+    id: 'pharm-001',
+    brandName: 'Lipitor',
+    genericName: 'atorvastatin',
+    drugClass: 'HMG-CoA Reductase Inhibitor (Statin)',
+    indication: 'Hypercholesterolemia, Cardiovascular Risk Reduction',
+  },
+  {
+    id: 'pharm-002',
+    brandName: 'Zestril',
+    genericName: 'lisinopril',
+    drugClass: 'ACE Inhibitor',
+    indication: 'Hypertension, Heart Failure',
+  },
+  {
+    id: 'pharm-003',
+    brandName: 'Lopressor',
+    genericName: 'metoprolol',
+    drugClass: 'Beta-Blocker',
+    indication: 'Hypertension, Angina, Heart Failure',
+  },
+  {
+    id: 'pharm-004',
+    brandName: 'Zoloft',
+    genericName: 'sertraline',
+    drugClass: 'SSRI (Selective Serotonin Reuptake Inhibitor)',
+    indication: 'Depression, Anxiety, OCD, PTSD',
+  },
+  {
+    id: 'pharm-005',
+    brandName: 'Prilosec',
+    genericName: 'omeprazole',
+    drugClass: 'Proton Pump Inhibitor (PPI)',
+    indication: 'GERD, Peptic Ulcer Disease, H. pylori Eradication',
+  },
+  {
+    id: 'pharm-006',
+    brandName: 'Augmentin',
+    genericName: 'amoxicillin-clavulanate',
+    drugClass: 'Penicillin Antibiotic (Beta-Lactam)',
+    indication: 'Bacterial Infections (sinusitis, pneumonia, otitis media)',
+  },
+  {
+    id: 'pharm-007',
+    brandName: 'Glucophage',
+    genericName: 'metformin',
+    drugClass: 'Biguanide',
+    indication: 'Type 2 Diabetes Mellitus',
+  },
+  {
+    id: 'pharm-008',
+    brandName: 'Coumadin',
+    genericName: 'warfarin',
+    drugClass: 'Anticoagulant (Vitamin K Antagonist)',
+    indication: 'Atrial Fibrillation, DVT Prevention, Pulmonary Embolism',
+  },
+  {
+    id: 'pharm-009',
+    brandName: 'Advil',
+    genericName: 'ibuprofen',
+    drugClass: 'NSAID (Non-Steroidal Anti-Inflammatory Drug)',
+    indication: 'Pain, Inflammation, Fever',
+  },
+  {
+    id: 'pharm-010',
+    brandName: 'Ambien',
+    genericName: 'zolpidem',
+    drugClass: 'Sedative-Hypnotic (Non-Benzodiazepine)',
+    indication: 'Insomnia',
+  },
+  {
+    id: 'pharm-011',
+    brandName: 'Synthroid',
+    genericName: 'levothyroxine',
+    drugClass: 'Thyroid Hormone Replacement',
+    indication: 'Hypothyroidism, TSH Suppression in Thyroid Cancer',
+  },
+  {
+    id: 'pharm-012',
+    brandName: 'Norvasc',
+    genericName: 'amlodipine',
+    drugClass: 'Calcium Channel Blocker (Dihydropyridine)',
+    indication: 'Hypertension, Chronic Stable Angina',
+  },
+];
