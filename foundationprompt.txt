@@ -1,0 +1,32 @@
+
+
+
+We are building an application called "Study Buddy" that will be specifically for 
+    helping future Pharmacy Technicians study for the Pharmacy Technicians 
+    Certification Board (PTCB) exam. This exam is unique because it has several
+    different question types, which are highlighted below with a potential manner
+    for studying for that question type that we can implement. 
+
+
+
+
+How This Translates Into Study App Features
+If you map these six archetypes directly into your app's data model, each 
+    question can carry a question_type tag so the UI adapts to how the user 
+    should practice it:
+    
+    Question Archetype -> Best App Mechanic
+    Direct Pharmacology -> Multi-field flashcard flip (hide Brand
+        , Generic, Class, or Indication)
+    Pharmacy Math -> Parameterized problem generator + step-by-step 
+        dimensional analysis breakdown
+    Sig & Order Entry -> Mock prescription label / order screen 
+        where users decode Sig or spot errors
+    Federal Law & Thresholds -> Side-by-side rule comparison drills 
+        (e.g., C-II vs. C-III–V, Form 222 vs. 106)
+    Role-Boundary & Safety Scenarios -> Case vignette with 
+        distractor-by-distractor explanations (why each wrong option fails)
+
+
+
+
