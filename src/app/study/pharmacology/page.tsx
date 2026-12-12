@@ -90,7 +90,6 @@ export default function PharmacologyPage() {
   if (screen === 'COMPLETE') {
     return (
       <main className="max-w-2xl mx-auto px-6 py-12 text-center">
-        <div className="text-5xl mb-4">🎉</div>
         <h1 className="text-3xl font-bold text-slate-900 mb-2">
           Session Complete!
         </h1>

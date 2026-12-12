@@ -26,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <NavBar />
-        <div className="min-w-[1280px]">{children}</div>
+        {children}
       </body>
     </html>
   );

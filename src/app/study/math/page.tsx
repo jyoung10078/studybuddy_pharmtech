@@ -67,7 +67,7 @@ export default function MathPage() {
           /* ── IDLE STATE ── */
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-10 flex flex-col items-center gap-4">
             <p className="text-slate-500 text-center">
-              Click the button below to generate a randomized pharmacy math problem.
+              Each problem includes a worked solution you can reveal at any time.
             </p>
             <button
               onClick={handleGenerate}

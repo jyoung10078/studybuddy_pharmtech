@@ -81,7 +81,6 @@ export default function FederalLawDrillPage() {
   if (isComplete) {
     return (
       <main className="flex flex-col items-center justify-center min-h-[60vh] gap-6 p-8">
-        <div className="text-4xl">🎉</div>
         <h1 className="text-2xl font-bold text-slate-800">
           All drills complete!
         </h1>

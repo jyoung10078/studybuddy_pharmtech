@@ -1,14 +1,19 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function NavBar() {
+  const home = usePathname() === "/";
   return (
-    <nav className="w-full bg-slate-900 text-white px-6 py-4 flex items-center">
-      <Link
-        href="/"
-        className="text-xl font-bold tracking-tight hover:text-slate-300 transition-colors"
-      >
+    <nav className="shell mast">
+      <Link href="/" className="brand">
+        <svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
+          {[0, 6, 12].map(x => <rect key={x} x={4+x} y="5" width="12" height="22" rx="6" transform="rotate(30 16 16)" />)}
+        </svg>
         Study Buddy
       </Link>
+      {home ? <span>PTCB exam prep</span> : <Link href="/" className="back">← &nbsp; Study library</Link>}
     </nav>
   );
 }

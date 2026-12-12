@@ -46,7 +46,6 @@ export default function SigPage() {
     return (
       <main className="min-h-screen bg-slate-50 flex items-center justify-center p-8">
         <div className="text-center space-y-4">
-          <p className="text-5xl">🎉</p>
           <h1 className="text-2xl font-bold text-slate-900">All done!</h1>
           <p className="text-slate-500">
             You reviewed all {sigEntries.length} sig entries.
@@ -170,8 +169,8 @@ export default function SigPage() {
                 <div className="flex items-center justify-between">
                   <p className="text-sm text-slate-600">
                     {selfGrade === 'correct'
-                      ? '✅ Marked as correct.'
-                      : '❌ Marked as missed — review the glossary above.'}
+                      ? 'Marked as correct.'
+                      : 'Marked as missed — review the glossary above.'}
                   </p>
                   <button
                     onClick={advance}
@@ -245,8 +244,8 @@ export default function SigPage() {
               }`}
             >
               {userWasCorrect
-                ? '✅ Correct! You identified the right field.'
-                : `❌ Not quite. The error was in the Sig field (you selected: ${selectedField ?? 'nothing'}).`}
+                ? 'Correct! You identified the right field.'
+                : `Not quite. The error was in the Sig field (you selected: ${selectedField ?? 'nothing'}).`}
             </div>
 
             {/* Explanation */}

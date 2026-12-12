@@ -1,25 +1,32 @@
 import Link from "next/link";
 
-interface MechanicCardProps {
-  title: string;
-  description: string;
-  icon: React.ReactNode;
-  href: string;
+type Props = { slug: string; title: string; description: string };
+
+function Illustration({ slug }: { slug: string }) {
+  return (
+    <svg viewBox="-120 -80 240 160" fill="none" stroke="currentColor" strokeWidth="1.1" aria-hidden>
+      {Array.from({ length: 32 }, (_, i) => {
+        switch (slug) {
+          case "math":
+            return <ellipse key={i} rx="70" ry="26" transform={`rotate(${i * 5.625})`} />;
+          case "sig":
+            return <ellipse key={i} rx="25" ry="42" transform={`translate(${3.5*i-54} ${23*Math.sin(i/5)}) rotate(-24)`} />;
+          case "federal-law":
+            return <rect key={i} x="-47" y="-33" width="94" height="66" rx="5" transform={`translate(0 ${i*1.6-25}) scale(1 .7) rotate(${i*2-30})`} />;
+          default:
+            return <ellipse key={i} cx="32" rx="39" ry="22" transform={`rotate(${i*11.25})`} />;
+        }
+      })}
+    </svg>
+  );
 }
 
-export default function MechanicCard({
-  title,
-  description,
-  icon,
-  href,
-}: MechanicCardProps) {
+export default function MechanicCard({ slug, title, description }: Props) {
   return (
-    <Link href={href} className="group block">
-      <div className="flex flex-col gap-3 h-full bg-white rounded-2xl border border-slate-200 shadow-sm p-6 transition-transform duration-200 ease-in-out group-hover:scale-[1.02] group-hover:shadow-md">
-        <div className="text-4xl">{icon}</div>
-        <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-        <p className="text-sm text-slate-500 leading-relaxed">{description}</p>
-      </div>
+    <Link href={`/study/${slug}`} className="mode">
+      <div className={`art ${slug}`}><Illustration slug={slug} /></div>
+      <h3>{title}<span aria-hidden>↗</span></h3>
+      <p>{description}</p>
     </Link>
   );
 }
