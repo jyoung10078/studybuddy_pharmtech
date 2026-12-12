@@ -13,15 +13,12 @@ export default function FlipCard({ front, back, flipped, onFlip }: FlipCardProps
   return (
     <div
       onClick={onFlip}
-      className="min-h-[200px] w-full cursor-pointer"
+      className="w-full cursor-pointer"
       style={{ perspective: '1000px' }}
     >
       <div
         style={{
-          position: 'relative',
-          width: '100%',
-          height: '100%',
-          minHeight: '200px',
+          display: 'grid',
           transformStyle: 'preserve-3d',
           transition: 'transform 0.5s',
           transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
@@ -29,27 +26,27 @@ export default function FlipCard({ front, back, flipped, onFlip }: FlipCardProps
       >
         {/* Front face */}
         <div
+          aria-hidden={flipped}
           style={{
-            position: 'absolute',
-            inset: 0,
+            gridArea: '1 / 1',
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
           }}
-          className="flex items-center justify-center rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+          className="min-w-0 wrap-anywhere rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
         >
           {front}
         </div>
 
         {/* Back face */}
         <div
+          aria-hidden={!flipped}
           style={{
-            position: 'absolute',
-            inset: 0,
+            gridArea: '1 / 1',
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
             transform: 'rotateY(180deg)',
           }}
-          className="flex items-center justify-center rounded-xl border border-blue-200 bg-blue-50 p-6 shadow-sm"
+          className="min-w-0 wrap-anywhere rounded-xl border border-blue-200 bg-blue-50 p-6 shadow-sm"
         >
           {back}
         </div>

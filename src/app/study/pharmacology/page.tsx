@@ -154,7 +154,7 @@ export default function PharmacologyPage() {
     <div className="w-full space-y-3">
       {visibleFields.map((field) => (
         <div key={field}>
-          <span className="text-xs font-semibold uppercase tracking-wide text-blue-400">
+          <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             {FIELD_LABELS[field]}
           </span>
           <p className="text-base font-medium text-slate-800">{card[field]}</p>
@@ -188,7 +188,7 @@ export default function PharmacologyPage() {
   return (
     <main className="max-w-2xl mx-auto px-6 py-12">
       {/* Header */}
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold text-slate-900">
           Pharmacology Flashcards
         </h1>
@@ -216,7 +216,7 @@ export default function PharmacologyPage() {
       </div>
 
       {/* Controls */}
-      <div className="flex items-center justify-between gap-3">
+      <div className="grid grid-cols-2 items-center gap-3 sm:flex sm:justify-between">
         <button
           onClick={handlePrevious}
           disabled={currentIndex === 0}
@@ -227,7 +227,7 @@ export default function PharmacologyPage() {
 
         <button
           onClick={() => setFlipped((f) => !f)}
-          className="rounded-lg bg-indigo-600 px-6 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors"
+          className="col-span-2 row-start-1 rounded-lg bg-indigo-600 px-6 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors"
         >
           {flipped ? 'Hide Answer' : 'Reveal'}
         </button>
