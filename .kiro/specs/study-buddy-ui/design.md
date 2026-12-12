@@ -2,9 +2,9 @@
 
 ## Overview
 
-Study Buddy is a Next.js 14 (App Router) application with TypeScript and Tailwind CSS. All five study mechanics run entirely client-side against a local mock data module — no backend, no authentication. The application targets desktop browsers (≥1280 px wide) and uses a shared layout shell with a persistent top nav.
+Study Buddy is a Next.js 16.5.1 (App Router) application with React 19.3.1, TypeScript 5 and Tailwind CSS 4.3.3. All five study mechanics run entirely client-side against a local mock data module — no backend, no authentication. The application targets desktop browsers (≥1280 px wide) and uses a shared layout shell with a persistent top nav.
 
-A lightweight multi-agent orchestration pattern is used to coordinate the scaffolding and implementation work: an **Orchestrator** agent decomposes the build plan into sub-tasks and delegates them to three specialist subagents (Reviewer, Planner, Executor). This is expressed in `tasks.md` as a wave-based execution graph.
+The project structure reflects the repository. The following interaction contracts and verification plans describe the intended behavior. See [tasks.md](tasks.md) for remaining implementation work.
 
 ---
 
@@ -12,7 +12,7 @@ A lightweight multi-agent orchestration pattern is used to coordinate the scaffo
 
 | Decision | Choice | Rationale |
 |----------|--------|-----------|
-| Framework | Next.js 14 App Router | File-based routing, layouts, RSC support; widely adopted |
+| Framework | Next.js 16.5.1 App Router | File-based routing, layouts, RSC support; widely adopted |
 | Language | TypeScript | Type-safe data models required by Req 7.2 |
 | Styling | Tailwind CSS | Utility-first; fast to build consistent desktop UI |
 | State | React `useState` / `useReducer` (per-page) | No cross-page session state needed; keeps it simple |
@@ -82,7 +82,6 @@ studybuddy_pharmtech/
 │       ├── federal-law.ts
 │       └── case-vignettes.ts
 ├── public/
-├── tailwind.config.ts
 ├── next.config.ts
 └── tsconfig.json
 ```
@@ -102,7 +101,7 @@ Rendered as a Next.js `<Link>` wrapping a styled card. Used on the Dashboard to 
 
 ### FlipCard (`/study/pharmacology`)
 
-Client component. Maintains `flipped: boolean` state.  
+The page controls the flip through the `flipped` and `onFlip` props.
 Front face: shows the visible fields. Back face: reveals the hidden field.  
 CSS `perspective` + `rotateY(180deg)` transition produces the flip animation.
 
@@ -116,7 +115,7 @@ Renders a styled mock prescription label with fields: patient name, prescriber, 
 
 ### RulePairGrid (`/study/federal-law`)
 
-Renders two columns (left rule, right rule) with shared row labels. Blank cells are replaced with `<input>` fields until answered. Before comparison, both user input and correct answer are normalized (`.toLowerCase().trim()`). Correct/incorrect feedback appears inline (Req 5.2–5.4).
+Renders two columns (left rule, right rule) with shared row labels. Blank cells are replaced with `<input>` fields until answered. Each pair must have at least one cell marked `blank`. Reject whitespace-only entries. Compare the normalized input with the canonical value and each authored alias using `.toLowerCase().trim()` on all strings. Lock each submitted cell and reveal its canonical answer with inline feedback. Enable advancement once every blank is graded. Reset submissions on advance (Req 5.2–5.8).
 
 ### VignetteCard (`/study/case-vignette`)
 
@@ -126,7 +125,7 @@ Renders scenario stem + four labeled answer buttons. After selection, all button
 
 ## Data Models
 
-Defined in `src/data/types.ts`:
+Target contracts for `src/data/types.ts`. The math inputs and rounding policy, structured prescription fields, and authored law blanks and aliases below are proposed changes. Today the generator returns display steps and an answer, the label uses fixed placeholders and grades every error against the Sig field, and the law page derives blanks from row and pair indices. Migrate data, components and tests together for each mechanic.
 
 ```typescript
 export interface Flashcard {
@@ -147,7 +146,10 @@ export interface MathStep {
 
 export interface MathProblemTemplate {
   id: string;
-  generateProblem: () => {
+  ranges: Record<string, { min: number; max: number; unit: string }>;
+  generateProblem: (fixedInputs?: Record<string, number>) => {
+    inputs: Record<string, number>;
+    rounding: { decimalPlaces: number; mode: 'half-up' | 'up' | 'down' };
     statement: string;
     answer: number;
     tolerance: number;   // acceptable ± rounding error
@@ -156,19 +158,23 @@ export interface MathProblemTemplate {
   };
 }
 
-export interface SigEntry {
+export type PrescriptionField = 'patient' | 'prescriber' | 'drug' | 'qty' | 'sig';
+
+export type SigEntry = {
   id: string;
-  sig: string;
+  fields: Record<PrescriptionField, string>;
   plainEnglish: string;
   abbreviations: { abbr: string; meaning: string }[];
-  variant: 'decode' | 'spot-error';
-  errorField?: string;   // which field has the error (spot-error variant)
-  errorExplanation?: string;
-}
+} & (
+  | { variant: 'decode' }
+  | { variant: 'spot-error'; errorField: PrescriptionField; errorExplanation: string }
+);
 
 export interface LawRuleCell {
   label: string;
   value: string;
+  blank: boolean;
+  aliases?: string[];
 }
 
 export interface LawRulePair {
@@ -202,7 +208,7 @@ export interface CaseVignette {
 ```
 SETUP → (user picks hidden field) → IN_SESSION → (last card viewed) → COMPLETE
   IN_SESSION: { currentIndex, flipped }
-  COMPLETE: → restart resets to IN_SESSION at index 0
+  COMPLETE → (restart) → SETUP with index 0 and flipped false
 ```
 
 ### Math Generator
@@ -210,7 +216,8 @@ SETUP → (user picks hidden field) → IN_SESSION → (last card viewed) → CO
 ```
 IDLE → (generate) → PROBLEM_ACTIVE → (submit) → ANSWERED
   ANSWERED: (generate new) → PROBLEM_ACTIVE
-  PROBLEM_ACTIVE: (show solution) → reveals StepSolution, stays in PROBLEM_ACTIVE
+  PROBLEM_ACTIVE or ANSWERED → (toggle solution) → same state
+  Invalid input keeps the problem active. Generating clears prior input, feedback and solution.
 ```
 
 ### Sig Decoder
@@ -219,7 +226,7 @@ IDLE → (generate) → PROBLEM_ACTIVE → (submit) → ANSWERED
 QUESTION → (submit) → REVEALED (shows correct answer + self-grade buttons) → (self-grade) → NEXT / DONE
 ```
 
-The `spot-error` variant replaces the text input with clickable label fields; the flow is otherwise the same.
+For `spot-error`, require a selected field before submission. Compare its key with `errorField`, lock the answer, reveal the correct field, error explanation and abbreviation meanings, then allow advancement without self-grading. Keep the pharmacy header static.
 
 ### Federal Law Drills
 
@@ -235,55 +242,47 @@ UNANSWERED → (select choice) → ANSWERED → (next) → UNANSWERED (or SUMMAR
 
 ---
 
+## Session and accessibility targets
+
+Keep progress local to each study page. Restart, reload or leaving the route clears progress and feedback. Count only the first selection per vignette. Show the final correct count and percentage rounded to one decimal place after the last answer has been reviewed.
+
+Use native buttons, labeled inputs, keyboard operation and visible focus throughout. Move focus to the next prompt or summary on advancement. Associate validation messages with their controls, announce feedback through a live region and include text alongside color. Hide unrevealed answers from assistive technology and disable flip transitions when reduced motion is requested.
+
 ## Error Handling
 
 | Scenario | Handling |
 |----------|----------|
-| Non-numeric math answer | Inline error message; form does not submit (Req 3.6) |
+| Invalid math answer | Trim and validate the entire input as a finite nonnegative decimal. Reject empty, malformed or partial values inline before grading (Req 3.6–3.7) |
 | Empty text submission (Sig) | Inline validation; submission blocked |
-| Mock data array empty | Each page renders a "No content available" fallback message |
+| Mock data array empty | Check before indexing or initializing a drill. Render "No content available" with a Dashboard link |
 | Navigation to unknown route | Next.js default 404 page |
 
 ---
 
 ## Testing Strategy
 
-Because this is a UI-heavy application with side-effect-only interactions (clicks, input, navigation) and no algorithmic invariants beyond math answer evaluation, **property-based testing is not the primary fit**. The recommended strategy is:
+Vitest, React Testing Library and a DOM test environment still need to be installed and configured. Add a repeatable test command and cover the following flows.
 
-- **Component tests** (Vitest + React Testing Library): render each component with representative props and assert on visible output and user interactions
-- **Integration tests** (Vitest + RTL): render each full study mechanic page with mock data and walk through the user flow (e.g., flip a card, submit an answer, advance to next)
-- **Snapshot tests**: NavBar, MechanicCard, and other pure-display components
-- **Manual smoke test**: visit each of the six routes and verify the core interaction path
+- Exercise Dashboard navigation and the persistent home link across all six routes.
+- Flip, advance and restart with a different field. Confirm hidden answers stay hidden until revealed.
+- Test math validation, solution toggling and reset alongside the independent calculation checks below.
+- Test both Sig variants, including correct and incorrect selections across at least two different error targets.
+- Exercise authored law blanks, aliases, whitespace rejection, locked answers and advancement.
+- Complete a vignette set, checking explanations, duplicate clicks, summary rounding and reset.
+- Exercise empty data, keyboard interaction and feedback announcements. Manually check focus, screen reader output, reduced motion and layout at 1280 and 1440 px.
 
-Math answer evaluation (`generateProblem` tolerance check) is the one area where a small property test adds value: for any generated problem, the correct answer computed by the template must fall within its own declared tolerance. This is noted as an optional task in `tasks.md`.
+## Content review and validation
 
----
+Maintain a local review record keyed by mechanic and item ID. Record source references, review dates, exam outline mapping and corrections. Check source support and accuracy independently of structural tests. Capture the reviewer, source locator, content revision, exam outline version and objective, and outcome. Exclude unresolved items from release until corrected and reviewed again. Validate unique IDs, nonempty required fields, resolvable Sig targets, authored law blanks, and exactly four choices with one correct answer and explanations per vignette. Test invalid fixtures as well as the shipped datasets.
 
-## Multi-Agent Orchestration
+## Math verification
 
-The implementation is structured as a **wave-based agent execution plan** in `tasks.md`. The three roles map to Kiro's task execution model:
+Display units and rounding instructions with each problem. Generate named numeric inputs within the declared ranges. Tests can supply fixed inputs to exercise endpoints. Apply the template's rounding policy once to the final result and use the rounded answer consistently in the solution and grader.
 
-- **Orchestrator**: reads the full spec, owns the dependency graph, dispatches waves
-- **Reviewer subagent**: validates each completed wave against requirements before the next wave starts
-- **Planner subagent**: breaks any ambiguous task into concrete file-level steps
-- **Executor subagent**: writes code, runs installs, confirms the dev server starts
+For each template ID, maintain an independent reference calculation and reviewed examples in tests. Exercise generated cases and deterministic boundary inputs. Confirm every required input is finite and within range, the tolerance is finite and nonnegative, and the stored answer equals the independently rounded reference result. Display strings and the generator's own answer cannot serve as the reference calculation.
 
-Practically, this is expressed as ordered task waves in `tasks.md` with explicit checkpoint tasks (marked `_checkpoint_`) between waves. Each checkpoint task is: "Verify the previous wave's output compiles and matches the relevant acceptance criteria before proceeding."
+Accept a valid submission when its absolute difference from the rounded answer is at most the declared tolerance. Use exact decimal comparison or scaled integers at the maximum precision of the submission, answer and tolerance. Test both inclusive limits, values just outside, and zero tolerance. Verify that deliberately changing an answer fails the reference check.
 
----
+## Implementation sequence
 
-## Correctness Properties
-
-### Property 1: Math Answer Self-Consistency
-
-For any problem instance produced by any `MathProblemTemplate.generateProblem()`, re-evaluating the final step's arithmetic must yield a value within the declared `tolerance` of the recorded `answer`.
-
-```
-∀ template ∈ mathTemplates:
-  let p = template.generateProblem()
-  |recompute(p.steps) − p.answer| ≤ p.tolerance
-```
-
-**Validates: Requirements 3.2, 3.4**
-
-All other interactions (card flips, Sig submission, law drills, vignette selection) are side-effect UI behaviors best covered by React Testing Library integration tests rather than property tests.
+Follow the dependency graph in [tasks.md](tasks.md). Waves 0–3 run in sequence. Waves 4–8 can proceed independently after the Dashboard checkpoint. Wave 9 follows the five mechanics. Its test work can overlap the Wave 10 follow-ups. Wave 11 audits the combined result after both waves finish. Record the checks performed before marking a checkpoint complete.

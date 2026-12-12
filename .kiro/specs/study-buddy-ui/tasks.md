@@ -2,13 +2,15 @@
 
 ## Overview
 
-This plan builds the Study Buddy Next.js application in nine sequential waves, from project bootstrap through each study mechanic to final polish. Each wave ends with a checkpoint task. Optional tasks are marked with `*`.
+The plan covers twelve waves (0–11). Waves 0–8 record the original build. Wave 9 tracks outstanding verification. Waves 10 and 11 cover review findings and the final audit. See the dependency graph for parallel work.
+
+Only `[x]` indicates completion. Treat `[ ]`, `[-]` and `[~]` as outstanding for verification. Keep historical markers and execution records until results are confirmed. Requirement numbers refer to [requirements.md](requirements.md), independently of task numbers.
 
 ## Tasks
 
 ### Wave 0 — Project Bootstrap
 
-- [x] 1. Scaffold the Next.js 14 project
+- [x] 1. Scaffold the Next.js project (current version 16.5.1 per `package.json`)
   - [x] 1.1 Run `npx create-next-app@latest` with `--typescript`, `--tailwind`, `--app`, `--src-dir` flags in the workspace root
     _Requirements: 1.4_
   - [x] 1.2 Remove default Next.js boilerplate (default page content, default globals CSS rules) while keeping the layout shell
@@ -124,31 +126,74 @@ This plan builds the Study Buddy Next.js application in nine sequential waves, f
 
 ---
 
-### Wave 9 — Polish and Final Verification
+### Wave 9 — Polish and Verification
 
 - [ ] 10. Final cross-cutting tasks
   - [-] 10.1 Add empty-state fallback rendering to each page (displayed when the data array is empty)
-    _Requirements: 7.4_
+    _Requirements: 7.4, 7.6_
   - [-] 10.2 Review all pages at 1280 px and 1440 px viewport widths; fix any layout overflow
     _Requirements: 1.4_
   - [ ] 10.3 Run `tsc --noEmit` and resolve any remaining type errors
     _Requirements: 7.2_
   - [~] 10.4 Write a Vitest + React Testing Library integration test for the Pharmacology Flashcard full user flow
-    _Requirements: 2.3, 2.4, 2.5, 2.7_
+    Verify that advancing hides the next answer, the field stays locked during play, and restarting returns to setup and allows a different field.
+    _Requirements: 2.3, 2.4, 2.5, 2.7, 2.8_
   - [~] 10.5 Write a Vitest property test for `MathProblemTemplate` answer self-consistency: for any generated problem, the recomputed result must be within `tolerance` of `answer`
-    _Requirements: 3.2, 3.4_
+    Derive expected values from raw parameters using independent test formulas for every template. Include range endpoints, reproducible random samples and a deliberately incorrect answer that must fail. Never parse display strings or reuse the generator's answer as the expected value.
+    _Requirements: 3.2, 3.4, 3.8_
 
-## Notes
+---
 
-- Waves 4–8 are independent of each other and can run in parallel once Wave 3 (Dashboard) is complete.
-- Checkpoint tasks (x.4 / x.3 pattern) must pass before the next wave starts.
-- Optional tasks (marked `*`) do not block the dependency graph.
-- The orchestrator agent should validate TypeScript compilation at every checkpoint before dispatching the next wave.
+### Wave 10 — Review Follow-up
+
+- [ ] 11. Implement and verify the revised acceptance criteria
+  - [ ] 11.1 Configure Vitest, a DOM environment, React Testing Library and a repeatable test command. Test the dashboard's five links and persistent navigation. Verify the command works after a clean dependency install.
+    _Requirements: 1.1, 1.2, 1.3, 1.4_
+  - [ ] 11.2 Replace hardcoded prescription details with typed fields. Require a valid field key and explanation for every spot-error record. Test a Sig target and a different target, wrong selections, delayed reveal, abbreviation explanations, blank translations and self-grading before advancement.
+    _Requirements: 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8_
+  - [ ] 11.3 Expose numeric inputs, units, allowed ranges and rounding rules per math template. Test invalid inputs, values on and just outside both tolerance boundaries, solution visibility after submission and reset on generation. Use these inputs in task 10.5.
+    _Requirements: 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8_
+  - [ ] 11.4 Implement explicit law drill blanks and answer matching. Test a pair with multiple blanks, whitespace, case, accepted alternatives, incorrect answers, answer locking, advancement and the end of the set.
+    _Requirements: 5.2, 5.3, 5.4, 5.5, 5.7, 5.8_
+  - [ ] 11.5 Test the complete vignette flow with mixed answers. Verify four explanations per case, one score per question despite repeat clicks, percentage rounding, and a fresh score on restart. Fix discrepancies.
+    _Requirements: 6.2, 6.3, 6.4, 6.5, 6.6, 6.7_
+  - [ ] 11.6 Validate all five datasets. Check counts, unique IDs, required values, variant constraints, valid blanks, and four choices with one correct answer per case. Include failing fixtures and test each page with an empty dataset.
+    _Requirements: 5.6, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6_
+  - [ ] 11.7 Map each item or template to an exam outline objective and source section. Record reviewer, date, revision and outcome for medication associations, Sig examples, federal rules and effective dates, case explanations and independent calculations. Exclude unresolved entries by ID and document corrections and renewed review before restoring them.
+    _Requirements: 8.1, 8.2, 8.3, 8.4_
+  - [ ] 11.8 Walk all six routes with keyboard and screen reader, then enable reduced motion. Verify focus order and visibility, accessible labels, announced feedback, non-color cues and card reveal. Fix failures and record the browser, assistive technology and results.
+    _Requirements: 9.1, 9.2, 9.3, 9.4_
+  - [ ] 11.9 Exercise restart, reload and navigation away and back in each mechanic. Verify reset behavior for answers, progress and scores. Add regression tests for any fixes.
+    _Requirements: 2.8, 6.7, 10.1, 10.2_
+
+---
+
+### Wave 11 — Acceptance Audit
+
+- [ ] 12. Verify the completed application against the revised spec
+  - [ ] 12.1 Map every acceptance criterion to its implementation and a passing automated test or recorded manual check. Include all six routes at 1280 px and 1440 px. Record evidence and open a follow-up for each gap.
+    _Requirements: 1–10 (all criteria)_
+  - [ ] 12.2 Checkpoint: resolve gaps, repeat failed checks, then run the full test suite, TypeScript, lint and production build. Record commands and results, reconcile task markers, and confirm the documented framework versions and dependency graph match the repository.
+    _Requirements: 1–10 (all criteria)_
+
+## Execution order
+
+- Complete waves 0–3 in order. Waves 4–8 can run in parallel after wave 3. Start waves 9 and 10 together once waves 4–8 pass.
+- Run 11.1 before automated tests, including 10.4 and 10.5. Complete 11.3 before 10.5. Recheck data and content after model changes, and repeat accessibility and session checks after UI changes.
+- Each wave finishes when its tasks and checks pass, including TypeScript compilation. Wave 11 depends on both waves 9 and 10.
 
 ## Task Dependency Graph
 
 ```json
 {
+  "waveDependencies": {
+    "0": [], "1": [0], "2": [1], "3": [2],
+    "4": [3], "5": [3], "6": [3], "7": [3], "8": [3],
+    "9": [4, 5, 6, 7, 8], "10": [4, 5, 6, 7, 8], "11": [9, 10]
+  },
+  "taskDependencies": {
+    "10.4": ["11.1"], "10.5": ["11.1", "11.3"], "12.2": ["12.1"]
+  },
   "waves": [
     { "id": 0, "tasks": ["1.1", "1.2", "1.3"] },
     { "id": 1, "tasks": ["2.1", "2.2", "2.3", "2.4"] },
@@ -159,7 +204,9 @@ This plan builds the Study Buddy Next.js application in nine sequential waves, f
     { "id": 6, "tasks": ["7.1", "7.2", "7.3"] },
     { "id": 7, "tasks": ["8.1", "8.2", "8.3"] },
     { "id": 8, "tasks": ["9.1", "9.2", "9.3"] },
-    { "id": 9, "tasks": ["10.1", "10.2", "10.3", "10.4", "10.5"] }
+    { "id": 9, "tasks": ["10.1", "10.2", "10.3", "10.4", "10.5"] },
+    { "id": 10, "tasks": ["11.1", "11.2", "11.3", "11.4", "11.5", "11.6", "11.7", "11.8", "11.9"] },
+    { "id": 11, "tasks": ["12.1", "12.2"] }
   ]
 }
 ```
