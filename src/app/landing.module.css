@@ -1,0 +1,96 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 51% 65%, #ffedce 0%, transparent 48%),
+    radial-gradient(ellipse at 12% 80%, #dacdfa, transparent 60%),
+    linear-gradient(#fff 4%, #e9f3ff 34%, #91bafa);
+  padding: clamp(50px, 6vw, 96px) 5% clamp(200px, 19vw, 320px);
+  text-align: center;
+}
+.landscape {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 44%;
+  z-index: -1;
+}
+.intro > p:first-child { font-weight: 500; font-size: 15px; }
+.intro h1 {
+  font-size: clamp(34px, 6.4vw, 100px);
+  font-weight: 480;
+  letter-spacing: -.068em;
+  line-height: 1.02;
+  margin: 22px auto 26px;
+}
+.intro h1 + p, .preview p, .close p {
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.5;
+  letter-spacing: -.02em;
+  color: #363639;
+  max-width: 53ch;
+  margin: 20px auto 30px;
+  text-wrap: pretty;
+}
+.actions, .primary { display: flex; justify-content: center; align-items: center; gap: 26px; }
+.actions, .primary, .preview a, .card summary { font-size: 15px; font-weight: 500; }
+.primary {
+  display: inline-flex;
+  gap: 14px;
+  background: #171717;
+  color: white;
+  border-radius: 40px;
+  padding: 15px 24px;
+  transition: background .2s;
+}
+.primary:hover { background: #383838; }
+.actions a:not(.primary):hover, .preview a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.preview {
+  width: min(90%, 1080px);
+  margin: auto;
+  padding: clamp(72px, 10vw, 156px) 0;
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  align-items: center;
+  gap: 8%;
+}
+.preview h2, .close h2 {
+  font-size: clamp(38px, 4.5vw, 66px);
+  letter-spacing: -.06em;
+  font-weight: 480;
+  line-height: 1.05;
+}
+.stage {
+  background: radial-gradient(ellipse at bottom left, #a1d9d1, transparent 75%), #e4f4dc;
+  padding: 60px 8%;
+  border-radius: 24px;
+}
+.card {
+  margin: auto;
+  max-width: 360px;
+  background: white;
+  text-align: center;
+  border-radius: 18px;
+  padding: 32px 16px;
+  box-shadow: 0 18px 44px #18484815, 0 1px 2px #18484814;
+}
+.card small, .card p { font-size: 14px; color: #616161; }
+.card h3, .card strong { font-size: 32px; letter-spacing: -.04em; font-weight: 500; color: #171717; }
+.card details { margin-top: 22px; border-top: 1px solid #eee; padding-top: 18px; min-height: 144px; }
+.card summary { cursor: pointer; list-style: none; border-radius: 32px; background: #f3f3f3; padding: 11px 18px; width: fit-content; margin: auto; }
+.card summary:hover { background: #eaeaea; }
+.card summary::-webkit-details-marker { display: none; }
+.card details[open] span:first-child, .card details:not([open]) span:last-child { display: none; }
+.card p { margin: 12px auto 0; }
+.close { text-align: center; background: #f6f6f4; padding: 100px 5%; }
+@media (max-width: 760px) {
+  .preview { grid-template-columns: 1fr; gap: 36px; }
+  .preview p { margin-left: 0; }
+  .card p { margin: 12px auto 0; }
+  .stage { padding: 34px 7%; }
+  .landscape { height: 29%; }
+  .hero { padding-bottom: 174px; }
+  .actions { gap: 16px; flex-wrap: wrap; }
+  .actions, .primary { font-size: 14px; }
+  .primary { padding: 14px 18px; }
+}

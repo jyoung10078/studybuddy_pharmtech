@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function NavBar() {
-  const home = usePathname() === "/";
+  const path = usePathname();
   return (
     <nav className="shell mast">
       <Link href="/" className="brand">
@@ -13,7 +13,11 @@ export default function NavBar() {
         </svg>
         Study Buddy
       </Link>
-      {home ? <span>PTCB exam prep</span> : <Link href="/" className="back">← &nbsp; Study library</Link>}
+      {path === "/study" ? <span>PTCB exam prep</span> : (
+        <Link href="/study" className="back">
+          {path === "/" ? "Study library →" : "← Study library"}
+        </Link>
+      )}
     </nav>
   );
 }

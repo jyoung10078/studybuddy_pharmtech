@@ -63,7 +63,7 @@ body { font-family: var(--font-geist-sans), Arial, sans-serif; color: #161616; }
 .case-vignette { background: #f5edc6; color: #795715; }
 .mode h3 { margin: 15px 0 4px; justify-content: space-between; font-size: 20px; font-weight: 530; letter-spacing: -.035em; }
 .mode p { color: #616161; font-size: 15px; letter-spacing: -.012em; }
-main:not(.library) h1 { letter-spacing: -.045em; line-height: 1.16; font-size: clamp(28px,3vw,40px); font-weight: 500; }
+main:not(.library, .landing) h1 { letter-spacing: -.045em; line-height: 1.16; font-size: clamp(28px,3vw,40px); font-weight: 500; }
 main.min-h-screen { min-height: calc(100svh - 88px); }
 button:not(:disabled) { cursor: pointer; }
 button.text-white, button.bg-slate-100 { border-radius: 99px; min-height: 44px; font-size: 15px; }
