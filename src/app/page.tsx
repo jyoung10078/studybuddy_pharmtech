@@ -2,18 +2,22 @@ import Link from "next/link";
 import { pharmacologyData } from "@/data/pharmacology";
 import styles from "./landing.module.css";
 
+import { InteractiveHero, ModeExplorer } from "./LandingGraphics";
+
 function Landscape() {
   return (
     <svg className={styles.landscape} viewBox="0 0 1440 360" preserveAspectRatio="none" fill="none" aria-hidden="true">
       {["#5741b6", "#134fba"].map((color, layer) => (
         <g key={color} stroke={color} strokeWidth="1.1" opacity=".82"
           transform={layer ? "translate(1440 40) scale(-1 1)" : undefined}>
+          <g className={styles.ribbon}>
           {Array.from({length: 88}, (_, i) => {
             const t = i / 87;
             return (
               <path key={i} d={`M -20 ${24+340*t} C 320 ${-78+540*t}, 365 ${460-310*t}, 790 ${295+160*t} S 1180 ${60+635*t}, 1460 ${180+300*t}`} />
             );
           })}
+          </g>
         </g>
       ))}
     </svg>
@@ -24,7 +28,7 @@ export default function LandingPage() {
   const sample = pharmacologyData[0];
   return (
     <main className="landing">
-      <section className={styles.hero}>
+      <InteractiveHero>
         <Landscape />
         <div className={styles.intro}>
           <p>PTCB exam prep</p>
@@ -35,7 +39,7 @@ export default function LandingPage() {
             {sample && <a href="#preview">Try a flashcard ↓</a>}
           </div>
         </div>
-      </section>
+      </InteractiveHero>
 
       {sample && (
         <section id="preview" className={styles.preview}>
@@ -60,7 +64,7 @@ export default function LandingPage() {
       <section className={styles.close}>
         <h2>What do you want to practice?</h2>
         <p>All five study modes are open to you. No account needed.</p>
-        <Link href="/study" className={styles.primary}>Explore the library →</Link>
+        <ModeExplorer />
       </section>
     </main>
   );
